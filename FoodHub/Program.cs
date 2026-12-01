@@ -1,5 +1,6 @@
 using FoodHub.Binders;
 using FoodHub.Data;
+using FoodHub.Filters;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews(options =>
 {
     options.ModelBinderProviders.Insert(0, new FlexibleDecimalModelBinderProvider());
+    options.Filters.Add<ActionTimingFilter>();
 });
 
 builder.Services.AddDbContext<AppDbContext>(options =>
