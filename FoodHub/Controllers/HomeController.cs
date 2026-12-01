@@ -8,6 +8,8 @@ namespace FoodHub.Controllers
     {
         public IActionResult Index()
         {
+            ViewData["Title"] = "Home";
+            ViewData["Tagline"] = "Order from the best restaurants in Assiut";
             return View();
         }
 
